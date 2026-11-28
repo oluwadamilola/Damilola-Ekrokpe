@@ -1,0 +1,189 @@
+.journey {
+  overflow-x: clip;
+  background:
+    linear-gradient(180deg, var(--ink-950), var(--ink-900)),
+    var(--ink-900);
+}
+.journey__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  align-items: start;
+}
+@media (min-width: 981px) {
+  .journey__aside {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+  }
+}
+@media (max-width: 980px) {
+  .journey__grid { grid-template-columns: 1fr; }
+}
+.journey__aside .step-header {
+  margin-bottom: 2rem;
+}
+
+.runsum {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.runsum li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.9rem 1rem;
+  border-right: 1px solid var(--line);
+}
+.runsum li:last-child { border-right: 0; }
+.runsum strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--tone-c);
+}
+.runsum span {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-tone='queued'] { --tone-c: var(--amber); }
+
+.lab {
+  padding: 1.2rem;
+  border-radius: var(--r-md);
+  background: rgba(157, 92, 255, 0.06);
+  border: 1px dashed rgba(157, 92, 255, 0.35);
+  display: grid;
+  gap: 0.85rem;
+}
+.lab__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--purple-soft);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.lab__item {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-sm);
+}
+.lab__item span {
+  color: var(--text-muted);
+}
+
+/* Run list */
+.runs-wrap {
+  position: relative;
+  padding-left: 3.2rem;
+}
+.runs__track {
+  position: absolute;
+  left: 17px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.runs__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  background: linear-gradient(to bottom, var(--mint), var(--blue), var(--purple), var(--amber));
+  border-radius: inherit;
+  box-shadow: 0 0 12px rgba(157, 92, 255, 0.6);
+}
+.runs {
+  display: grid;
+  gap: 1rem;
+}
+.run {
+  position: relative;
+}
+.run__node {
+  position: absolute;
+  left: calc(-3.2rem + 2px);
+  top: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--tone-c);
+  background: var(--ink-900);
+  border: 2px solid var(--tone-c);
+  box-shadow: 0 0 0 5px var(--ink-900), 0 0 18px -2px var(--tone-c);
+}
+.run[data-status='running'] .run__node svg {
+  animation: spin 1.6s linear infinite;
+}
+.run__card {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  transition: border-color var(--dur), background var(--dur), transform var(--dur) var(--ease-out);
+}
+.run__card:hover {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.045);
+  transform: translateX(4px);
+}
+.run[data-status='running'] .run__card {
+  border-color: rgba(124, 179, 255, 0.3);
+  background: linear-gradient(100deg, rgba(61, 139, 255, 0.08), transparent 70%);
+}
+.run[data-status='queued'] .run__card {
+  border-style: dashed;
+}
+.run__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+.run__when {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.run__id {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+.run__title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 0.3rem;
+}
+.run__title a {
+  display: inline;
+  background-image: linear-gradient(var(--pink), var(--pink));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur) var(--ease-out);
+}
+.run__title a:hover {
+  background-size: 100% 1px;
+}
+.run__title a svg {
+  display: inline;
+  vertical-align: baseline;
+  color: var(--text-dim);
+}
+.run__detail {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}

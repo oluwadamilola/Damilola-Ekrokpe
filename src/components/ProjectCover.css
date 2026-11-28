@@ -1,0 +1,96 @@
+.cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: linear-gradient(150deg, #151842, #0a0b24);
+  border: 1px solid var(--line);
+  isolation: isolate;
+  --a: var(--purple);
+}
+.cover[data-accent='pink'] { --a: var(--pink); }
+.cover[data-accent='blue'] { --a: var(--blue); }
+.cover--card { aspect-ratio: 16 / 9; }
+.cover--hero { aspect-ratio: 16 / 7; }
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover__glow {
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  background: radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--a) 45%, transparent), transparent 55%);
+  transition: transform 0.8s var(--ease-out);
+}
+.cover__art {
+  width: 100%;
+  height: 100%;
+}
+.cover__tag {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.6rem;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--a) 70%, white);
+  opacity: 0.85;
+}
+
+/* art: nodes */
+.art-nodes path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--a) 70%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 6;
+  animation: wire-run 1.4s linear infinite;
+}
+.art-node rect {
+  fill: #12143a;
+  stroke: color-mix(in srgb, var(--a) 60%, transparent);
+}
+.art-node circle {
+  fill: var(--a);
+  animation: node-blink 2.4s ease-in-out infinite;
+  animation-delay: inherit;
+}
+@keyframes node-blink {
+  0%, 100% { opacity: 0.35; }
+  40% { opacity: 1; }
+}
+
+/* art: stack */
+.art-win { fill: rgba(255, 255, 255, 0.03); stroke: var(--line-strong); }
+.art-bar { fill: rgba(255, 255, 255, 0.05); }
+.art-side { fill: color-mix(in srgb, var(--a) 18%, transparent); }
+.art-stat { fill: rgba(255, 255, 255, 0.05); stroke: var(--line); }
+.art-col {
+  fill: var(--a);
+  opacity: 0.75;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: col-grow 3s var(--ease-out) infinite alternate;
+}
+@keyframes col-grow {
+  from { transform: scaleY(0.55); }
+  to { transform: scaleY(1); }
+}
+
+/* art: data */
+.art-trend {
+  fill: none;
+  stroke: color-mix(in srgb, var(--a) 70%, transparent);
+  stroke-width: 1.5;
+}
+.art-pt { animation: node-blink 3s ease-in-out infinite; }
+.art-pt--0 { fill: var(--purple); }
+.art-pt--1 { fill: var(--pink); }
+.art-pt--2 { fill: var(--blue); }
+
+/* art: grid */
+.art-grid rect {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: color-mix(in srgb, var(--a) 45%, transparent);
+  animation: node-blink 3.2s ease-in-out infinite;
+}
